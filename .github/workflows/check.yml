@@ -1,0 +1,35 @@
+name: Level 0 Check
+
+on:
+  push:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 2
+
+    - name: Check if README changed
+      run: |
+        git diff HEAD^ HEAD README.md > diff.txt
+
+        if [ -s diff.txt ]; then
+          echo "================================"
+          echo "✅ LEVEL 0 COMPLETE"
+          echo "================================"
+          echo ""
+          echo "The system has acknowledged your presence."
+          echo ""
+          echo "Next Level:"
+          echo "https://google.com" | base64
+          echo ""
+          echo "Decode the above to proceed."
+          exit 0
+        else
+          echo "❌ No change detected in README.md"
+          exit 1
+        fi
